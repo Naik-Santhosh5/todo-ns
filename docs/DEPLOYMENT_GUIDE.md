@@ -35,7 +35,7 @@ Do not add a Supabase service-role/secret key. The application does not require 
 
 For the staging project, run `scripts/link-staging.ps1` from the app root. It prompts for a scoped access token with hidden input, uses it only for the `supabase link` command, and clears it when finished. The script is pinned to the staging project reference and does not apply migrations. Never put the token in chat, source files, or `.env.local`.
 
-To apply reviewed migrations after linking, run `scripts/push-staging-migrations.ps1`. It prompts for the token again, pins the command to the staging project reference, and leaves Supabase's migration confirmation prompt enabled. Verify the target and migration list before entering `y`.
+To apply reviewed migrations after linking, the scoped token must also grant **Database — Read and write** for the staging project. Retain **Project settings**, **API keys**, and **API key secrets — Read only** so linking continues to work. Supabase CLI uses the database-write permission to initialize its temporary login role. Run `scripts/push-staging-migrations.ps1`; it prompts for the token again, pins the command to the staging project reference, and leaves Supabase's migration confirmation prompt enabled. Verify the target and migration list before entering `y`.
 
 ## Vercel setup
 
