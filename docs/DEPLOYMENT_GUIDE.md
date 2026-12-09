@@ -33,7 +33,7 @@ Do not add a Supabase service-role/secret key. The application does not require 
 
 ## Vercel setup
 
-1. Create a private GitHub repository and push the `todo-ns` app directory as the repository root. Do not include `.env.local`, `node_modules`, `.next`, or Supabase transient state.
+1. Done: the private `Naik-Santhosh5/todo-ns` repository contains the app, migrations, and product documents on `main`. `.env.local`, `node_modules`, `.next`, and Supabase transient state are excluded.
 2. Import that repository into Vercel. Framework detection should select Next.js. Use `npm install`/`npm run build` and Node.js 22.
 3. Add the Preview and Production variables above, then deploy a Preview first.
 4. Verify sign-up, email verification, login, password recovery, task lifecycle, owner isolation, and sign-out against the non-production Supabase project.
@@ -52,7 +52,7 @@ Do not add a Supabase service-role/secret key. The application does not require 
 ## Current readiness
 
 - Local production build, lint, unit tests, and local Supabase schema lint pass.
-- No Git repository exists in the current `todo-ns` directory, and no Vercel or hosted Supabase credentials are configured in this environment.
-- No preview or production deployment has been created. Creating a remote repository, hosted database, or public URL requires the user's account access and final confirmation of the target accounts/domain.
+- Source is backed up locally and in the private GitHub repository `Naik-Santhosh5/todo-ns` (branch `main`, initial commit `f301cec`). No Vercel or hosted Supabase project is configured yet.
+- No preview or production deployment has been created. Creating a hosted database or public URL requires the user's account access and final confirmation of the target accounts/domain.
 - Remaining Phase 9 checks should be performed against Preview before production: real recovery email, full keyboard/mobile/accessibility review, failure scenarios, and performance measurements.
-- Local source and database recovery steps are documented in `todo-ns/BACKUP_AND_RECOVERY.md`. The local source snapshot is not an offsite backup; push source history to the private GitHub repository and configure hosted database backups before inviting real users.
+- Local source and database recovery steps are documented in `BACKUP_AND_RECOVERY.md`. The local source snapshot and private GitHub repository provide source recovery; configure and test hosted database backups before inviting real users.

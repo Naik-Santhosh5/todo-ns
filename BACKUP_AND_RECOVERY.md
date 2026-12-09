@@ -7,7 +7,7 @@ Keep the application's source backup and its user data backup separate. They sol
 - `scripts/backup-source.ps1` creates a timestamped ZIP in `../todo-ns-backups/`.
 - The ZIP contains the application source, migrations, configuration, lockfile, tests, and product/deployment documents.
 - It intentionally excludes `.env.local`, `node_modules`, `.next`, Docker volumes, and database contents.
-- This local ZIP protects against accidental changes on this computer, but it is not offsite protection. A private GitHub repository is the offsite source backup and should be kept current.
+- This local ZIP protects against accidental changes on this computer. The source is also backed up offsite in the private GitHub repository `Naik-Santhosh5/todo-ns`, branch `main`. Push each reviewed change to keep the offsite copy current.
 
 Create a fresh local source snapshot from PowerShell:
 
