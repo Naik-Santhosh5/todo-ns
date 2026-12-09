@@ -31,6 +31,10 @@ Do not add a Supabase service-role/secret key. The application does not require 
 6. Before applying migrations, verify the Supabase CLI is linked to the intended production project. Review all files in `todo-ns/supabase/migrations/` and back up any existing data. Then apply pending migrations with `supabase db push`.
 7. Run database lint and verify RLS in the hosted project before enabling public traffic.
 
+## Staging CLI link
+
+For the staging project, run `scripts/link-staging.ps1` from the app root. It prompts for a scoped access token with hidden input, uses it only for the `supabase link` command, and clears it when finished. The script is pinned to the staging project reference and does not apply migrations. Never put the token in chat, source files, or `.env.local`.
+
 ## Vercel setup
 
 1. Done: the private `Naik-Santhosh5/todo-ns` repository contains the app, migrations, and product documents on `main`. `.env.local`, `node_modules`, `.next`, and Supabase transient state are excluded.
