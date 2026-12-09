@@ -1,0 +1,2 @@
+-- Development-only seed hook. Auth users are created through Supabase Auth so
+-- account provisioning triggers can create the matching profile and Inbox.
