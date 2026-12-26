@@ -48,7 +48,15 @@ export function SignupForm() {
           return;
         }
         setNoticeKind("error");
-        setNotice(error.status === 429 ? "Too many attempts. Wait a little while, then try again." : "We couldn't create your account right now. Check your connection and try again.");
+        if (error.status === 429) {
+          setNotice("Too many attempts. Wait a little while, then try again.");
+        } else if (error.status === 401 || error.status === 403 || /api key|jwt|apikey/i.test(error.message)) {
+          console.error("[auth] Supabase rejected the browser key:", error.status, error.code, error.message);
+          setNotice("Sign-up is unavailable because the app's account service is misconfigured. Please try again later.");
+        } else {
+          console.error("[auth] Unexpected sign-up error:", error.status, error.code, error.message);
+          setNotice("We couldn't create your account right now. Check your connection and try again.");
+        }
         return;
       }
 

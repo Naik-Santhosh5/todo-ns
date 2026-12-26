@@ -35,13 +35,22 @@ export function LoginForm({ returnTo = "/app", verified = false, passwordUpdated
       const supabase = createClient();
       const { error } = await supabase.auth.signInWithPassword({ email: normalizedEmail, password });
       if (error) {
-        if (/email not confirmed/i.test(error.message)) {
+        const isUnconfirmed = error.code === "email_not_confirmed" || /email not confirmed/i.test(error.message);
+        const isBadCredentials = error.code === "invalid_credentials" || /invalid login credentials/i.test(error.message);
+        const isKeyProblem = !isBadCredentials && (error.status === 401 || error.status === 403 || /api key|jwt|apikey/i.test(error.message));
+        if (isUnconfirmed) {
           try { sessionStorage.setItem("todo-ns-pending-email", normalizedEmail); } catch { /* Optional convenience for the resend screen. */ }
           setNotice("Please verify your email before logging in. You can resend the verification link here.");
         } else if (error.status === 429) {
           setNotice("Too many attempts. Wait a little while, then try again.");
-        } else {
+        } else if (isBadCredentials) {
           setNotice("We couldn't log you in with those details. Check your email and password, then try again.");
+        } else if (isKeyProblem) {
+          console.error("[auth] Supabase rejected the browser key:", error.status, error.code, error.message);
+          setNotice("Login is unavailable because the app's account service is misconfigured. Please try again later.");
+        } else {
+          console.error("[auth] Unexpected login error:", error.status, error.code, error.message);
+          setNotice("Something went wrong while logging you in. Please try again in a moment.");
         }
         return;
       }
